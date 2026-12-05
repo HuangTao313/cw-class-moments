@@ -1,12 +1,12 @@
 {
-    "name": "Class Widgets 插件模板",
+    "name": "班务时刻",
     "description": "这里是简介，用简短的语言描述插件的功能。",
     "version": "1.0.0",
     "plugin_ver": 1,
-    "author": "你的名字",
-    "settings": true,
+    "author": "HuangTao",
+    "settings": false,
 
-    "url": "https://github.com/{repo-owner}/{repo}",
+    "url": "https://github.com/HuangTao313/cw-class-moments",
     "branch": "main",
 
     "update_date": "yyyy/mm/dd"

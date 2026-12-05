@@ -1,12 +1,13 @@
-from PyQt5.QtWidgets import QWidget
 import json
 import os
 import sys
 
+from PyQt5.QtWidgets import QWidget
+
 
 def load_libs():  # 加载库文件
-    # 获取当前插件所在目录
-    plugin_dir = os.path.dirname(os.path.abspath(__file__))
+    # 获取当前插件所在目录（本文件位于插件的 ClassWidgets/ 子目录中，因此取上一级）
+    plugin_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     libs_dir = os.path.join(plugin_dir, 'libs')
 
     # 将 libs 目录插入到 sys.path 的最前端
@@ -27,7 +28,6 @@ class PluginBase:  # 插件类
 
     def update(self, cw_contexts):  # 自动更新部分
         self.cw_contexts = cw_contexts
-        pass
 
 
 class SettingsBase(QWidget):
@@ -49,7 +49,7 @@ class PluginConfig:  # 简易的配置文件管理器
             default_config = {}
         # 如果文件存在，加载配置
         if os.path.exists(self.full_path):
-            with open(self.full_path, 'r', encoding='utf-8') as f:
+            with open(self.full_path, encoding='utf-8') as f:
                 self.config = json.load(f)
         else:
             self.config = default_config  # 如果文件不存在，使用默认配置
@@ -57,7 +57,7 @@ class PluginConfig:  # 简易的配置文件管理器
 
     def update_config(self):  # 更新配置
         try:
-            with open(self.full_path, 'r', encoding='utf-8') as f:
+            with open(self.full_path, encoding='utf-8') as f:
                 self.config = json.load(f)
         except Exception as e:
             print(f'Error: {e}')

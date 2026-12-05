@@ -169,3 +169,12 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# 工具
+tools/
+# IDE
+.idea/
+
+# 插件运行时生成的文件
+config.json
+run_state.json
