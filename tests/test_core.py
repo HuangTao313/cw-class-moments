@@ -34,7 +34,7 @@ def run_test(func):
         func()
     except AssertionError:
         RESULTS.append((func.__name__, "FAIL", traceback.format_exc(limit=3)))
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         RESULTS.append((func.__name__, "ERROR", f"{type(e).__name__}: {e}\n{traceback.format_exc(limit=3)}"))
     else:
         RESULTS.append((func.__name__, "PASS", ""))
@@ -334,7 +334,8 @@ def test_countdown_cancel_does_not_execute():
                                            execute_action=lambda: done.append(1))
     action.finished.connect(lambda: finished.append(1))
     action.start()
-    action._cancel()
+    # 通过真实按钮点击验证完整的信号连接（clicked 信号会附带 checked 参数）
+    action._dialog.cancelButton.click()
     assert done == [], "取消后不应执行动作"
     assert action.is_finished()
     assert finished == [1]
@@ -350,7 +351,8 @@ def test_countdown_restarts_after_delay():
                                            execute_action=lambda: done.append(1))
     action.start()
     action._on_countdown_tick()  # 剩余 19
-    action._delay()
+    # 通过真实按钮点击验证完整的信号连接（此前曾因 clicked 附带参数导致槽报错）
+    action._dialog.yesButton.click()
     assert action.is_delaying(), "点击延迟后应进入等待状态"
     assert action._delay_timer.isActive(), "应有延迟计时器在等待"
     action._on_delay_ended()

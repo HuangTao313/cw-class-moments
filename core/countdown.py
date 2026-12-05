@@ -184,8 +184,8 @@ class CountdownAction(QObject):
         self.finished.emit()
 
     @_abort_on_error
-    def _delay(self) -> None:
-        """点击“延迟 3 分钟”：关闭弹窗，等待 3 分钟后重新开始"""
+    def _delay(self, *_: Any) -> None:
+        """点击“延迟 3 分钟”（clicked 信号会附带 checked 参数，此处忽略）"""
         if self._state != _State.COUNTDOWN:
             return
         self._countdown_timer.stop()
@@ -203,8 +203,8 @@ class CountdownAction(QObject):
         self._begin_countdown()
 
     @_abort_on_error
-    def _cancel(self) -> None:
-        """点击“取消执行”"""
+    def _cancel(self, *_: Any) -> None:
+        """点击“取消执行”（clicked 信号会附带 checked 参数，此处忽略）"""
         if self._state != _State.COUNTDOWN:
             return
         self._countdown_timer.stop()
