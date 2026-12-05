@@ -1,50 +1,56 @@
+# Class Widgets 定时自动化插件
+
 > [!NOTE]
-> 欢迎使用本插件模板，该模板可以帮助你快速创建一个新的 Class Widgets 1 插件项目。
-> 此Readme文件是一个示例，可按需进行修改。
-> 
-> Tip: 若希望下列的徽标正常显示的话可以用替换将"repo-owner/repo-name"替换为你的仓库名。
-> 
-> 可在[此处](https://www.yuque.com/rinlit/cw-docs-dev)查看教程。
-
-> [!TIP]
-> 若你需要为 Class Widgets 2 开发插件，你应该前往 [ Class Widgets SDK](https://github.com/Class-Widgets/class-widgets-sdk)
-> 
-
-<div align="center">
-<img src="icon.png" alt="插件图标" width="18%">
-<h1>Class Widgets 1 插件模板</h1>
-
-
-[![星标](https://img.shields.io/github/stars/repo-owner/repo-name?style=for-the-badge&color=orange&label=星标)](https://github.com/repo-owner/repo-name)
-[![开源许可](https://img.shields.io/badge/license-MIT-darkgreen.svg?label=开源许可证&style=for-the-badge)](https://github.com/repo-owner/repo-name)
-[![下载量](https://img.shields.io/github/downloads/repo-owner/repo-name/total.svg?label=下载量&color=green&style=for-the-badge)](https://github.com/repo-owner/repo-name)
-
-</div>
+> 本项目是一个基于 Class Widgets 1 开发的个人自用插件，主要用于实现日常学习生活中的定时自动化操作。
+>
+> **本项目仅供个人使用，不以公开发布或面向其他用户提供服务为目的。**
+>
+> 本项目采用 Vibe Coding（AI 辅助编程）方式开发，全部代码均由 AI 生成。项目的设计、需求整理、开发流程及功能验证由本人参与完成。
 
 ## 介绍
 
-本项目是一个 Class Widgets 1 插件模板，可以帮助你快速创建一个新的 Class Widgets 1 插件项目。
+本插件基于 Class Widgets 1 开发，用于实现 Windows 系统的定时音频控制、睡眠及关机操作。
 
-### 截图
-![截图1](img/img.png)
+## 功能
 
-### 特性
+### 1. 午休自动静音与睡眠
 
-- 第一个特性
-- 第二个特性
-- 第三个特性
+在指定时间弹窗提醒，并自动将系统音量静音，随后使电脑进入睡眠状态。
 
-## 许可证
-本插件采用了 MIT 许可证，详情请查看 [LICENSE](LICENSE) 文件。
-Copyright © 2025 Your Name.
+音频控制通过 `pycaw` 实现。
 
-## 鸣谢
+### 2. 午休后恢复音量
 
-### 贡献者
-Thanks goes to these wonderful people:
-[![Contributors](http://contrib.nn.ci/api?repo=repo-owner/repo-name)](https://github.com/repo-owner/repo-name/graphs/contributors)
+在指定时间自动将 Windows 系统音量恢复至 80%。
 
-### 使用的资源
+该任务在后台静默执行，不显示弹窗。
 
-- [资源1](https://example.com)
-- [资源2](https://example.com)
+### 3. 晚间定时关机
+
+在指定时间弹窗提醒，并执行 Windows 关机操作。
+
+## 使用说明
+
+- 本插件基于 Class Widgets 1 开发。
+- 目前主要面向 Windows 环境。
+- 插件通过内部定时器调度任务，不依赖 Windows 任务计划程序。
+- 当前阶段需要手动修改插件配置文件，并重启 Class Widgets 使配置生效。
+- 插件设置页面尚未实现，后续可能进一步完善。
+
+## 依赖
+
+- Python
+- PyQt5
+- pycaw `20240210`
+
+## 开发方式
+
+本项目是一个 Vibe Coding 项目，全部代码由 AI 生成。
+
+开发过程中由本人负责提出需求、确定功能设计、整理开发文档、指导 AI 完成实现，并对最终功能进行测试和验证。
+
+## 许可与使用声明
+
+本项目是个人自用插件，暂不面向公众发布。
+
+项目中涉及的第三方库及相关资源遵循其各自的许可证。原项目代码及其依赖的版权归相应作者所有。
